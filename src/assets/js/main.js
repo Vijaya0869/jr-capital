@@ -90,6 +90,48 @@
     window.addEventListener('scroll', arm, { passive: true });
   }
 
+  /* Chapter numbers roll from the previous number to their own (01 → 02)
+     as the section comes up the screen, and reset once fully below it so
+     the roll replays (as on R&R). Numbers already on screen at load stay put. */
+  function numbers() {
+    if (reduced || typeof IntersectionObserver === 'undefined') return;
+    var nums = $$('.rail-num');
+    if (!nums.length) return;
+    var pad = function (n, w) { return String(Math.max(n, 0)).padStart(w, '0'); };
+    nums.forEach(function (el) {
+      var txt = el.textContent.trim();
+      var n = parseInt(txt, 10);
+      if (isNaN(n)) return;
+      var roll = document.createElement('span');
+      roll.className = 'rail-num-roll';
+      roll.setAttribute('aria-hidden', 'true');
+      roll.innerHTML = '<span class="rail-num-track"><span>' + pad(n - 1, txt.length) + '</span><span>' + txt + '</span></span>';
+      el.appendChild(roll);
+      el.classList.add('has-roll', 'is-rolled');
+    });
+    var arm = function () {
+      window.removeEventListener('scroll', arm);
+      var fold = window.innerHeight;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.remove('is-reset'); e.target.classList.add('is-rolled'); }
+        });
+      }, { rootMargin: '0px 0px -20% 0px' });
+      var gone = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) { e.target.classList.add('is-reset'); e.target.classList.remove('is-rolled'); }
+        });
+      });
+      nums.forEach(function (el) {
+        if (!el.classList.contains('has-roll')) return;
+        if (el.getBoundingClientRect().top >= fold) { el.classList.add('is-reset'); el.classList.remove('is-rolled'); }
+        io.observe(el);
+        gone.observe(el);
+      });
+    };
+    window.addEventListener('scroll', arm, { passive: true });
+  }
+
   /* Platform arms: hover/focus/arrow-key navigation, auto-advance that
      yields to the visitor. */
   function arms() {
@@ -260,6 +302,7 @@
   scrollProgress();
   entrances();
   reveals();
+  numbers();
   arms();
   timeline();
   investorForm();

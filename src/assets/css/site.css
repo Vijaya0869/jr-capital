@@ -1,9 +1,10 @@
 /* JR Capital — page styles on top of industry.css (the design-system base). */
 /* Shared with R&R Grandeur Properties: Cormorant Garamond headlines over Inter,
-   white grounds (#fff) throughout, and the same gold rule —
-   bright gold (#c9a227) only on navy, deep gold (#7a600f) on light grounds,
-   because bright gold on ivory is 2.2:1 and fails WCAG AA. */
-:root{--font-heading:'Cormorant Garamond','Iowan Old Style',Georgia,'Times New Roman',serif;--font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-synthesis-weight:none;--navy:#0e2340;--navy-deep:#0a1a31;--navy-line:rgba(255,255,255,.16);--ivory:#ffffff;--ivory-deep:#eae2d2;--white:#fff;--ink:#1d1f20;--line:#dcd5c8;--ease:cubic-bezier(.22,.61,.36,1);--head-h:72px;--color-bg:var(--ivory);--color-surface:var(--white);--color-text:var(--ink);--color-divider:var(--line);--color-accent:#1d456f;--color-accent-300:#8fb0d0;--color-accent-600:#193c60;--color-accent-700:#14304d;--color-accent-800:#102741;--color-accent-900:#0e2340;--gold:#c9a227;--gold-deep:#7a600f;--gold-ink:var(--gold-deep);--gold-press:#a8861f;--band:var(--white);--edge:#cbc2b1;--acc-ink:var(--gold-deep);--muted:#5d5d60;--edge-soft:var(--line);--field:var(--white);--field-ink:var(--navy);--field-rule:var(--line);}
+   white grounds (#fff) throughout, and the same navy/gold rule —
+   accent marks (section numbers, kickers, rules) read navy on light grounds,
+   gold only on navy grounds and on buttons, matching R&R's tone-white /
+   tone-light override (--mark: navy) with gold reserved for tone-navy. */
+:root{--font-heading:'Cormorant Garamond','Iowan Old Style',Georgia,'Times New Roman',serif;--font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-synthesis-weight:none;--navy:#0e2340;--navy-deep:#0a1a31;--navy-line:rgba(255,255,255,.16);--ivory:#ffffff;--ivory-deep:#eae2d2;--white:#fff;--ink:#1d1f20;--line:#dcd5c8;--ease:cubic-bezier(.22,.61,.36,1);--head-h:72px;--color-bg:var(--ivory);--color-surface:var(--white);--color-text:var(--ink);--color-divider:var(--line);--color-accent:#1d456f;--color-accent-300:#8fb0d0;--color-accent-600:#193c60;--color-accent-700:#14304d;--color-accent-800:#102741;--color-accent-900:#0e2340;--gold:#c9a227;--gold-deep:#7a600f;--gold-ink:var(--gold-deep);--gold-press:#a8861f;--band:var(--white);--edge:#cbc2b1;--acc-ink:var(--navy);--muted:#5d5d60;--edge-soft:var(--line);--field:var(--white);--field-ink:var(--navy);--field-rule:var(--line);}
 :root[data-theme="dark"]{--band:color-mix(in srgb,var(--gold) 14%,#111417);--edge:color-mix(in srgb,#e7e9ea 38%,transparent);--color-bg:#111417;--color-surface:#181c20;--color-text:#e7e9ea;--color-divider:color-mix(in srgb,#e7e9ea 20%,transparent);--acc-ink:var(--gold);--muted:#9a9da1;--field:#1d2d3d;--field-ink:#e7e9ea;--field-rule:color-mix(in srgb,#e7e9ea 34%,transparent);--edge-soft:var(--color-divider)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 section[id],[id="top"]{scroll-margin-top:calc(var(--head-h) - 8px)}
@@ -57,7 +58,7 @@ a:hover{color:var(--gold-deep)}
 .head-in{max-width:1560px;margin:0 auto;height:var(--head-h);padding:0 64px;display:flex;align-items:center;gap:28px}
 .brand{display:inline-flex;align-items:center;margin-right:auto;text-decoration:none;color:#fff}
 .navlinks{display:flex;align-items:center;gap:26px}
-.navlink{position:relative;font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.86);text-decoration:none;padding:6px 0;white-space:nowrap;transition:color 240ms ease}
+.navlink{position:relative;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;padding:6px 0;white-space:nowrap;transition:color 240ms ease;text-shadow:0 1px 8px rgba(6,14,28,.55)}
 .navlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease)}
 .navlink:hover,.navlink[aria-current="page"]{color:#fff}
 .navlink:hover::after,.navlink[aria-current="page"]::after{transform:scaleX(1)}
@@ -203,6 +204,16 @@ a:hover{color:var(--gold-deep)}
 .rail-line{display:block;width:44px;height:2px;margin-top:14px;background:var(--acc-ink);transform-origin:left center;transition:transform .7s cubic-bezier(.22,.61,.36,1) .25s}
 [data-rail].pre .rail-line{transform:scaleX(0)}
 @media (max-width:940px){[data-rail]{display:flex;align-items:center;gap:18px}[data-rail] .rail-l{margin:0 !important}}
+/* Chapter numbers roll up from the previous number as the section arrives
+   (01 → 02, as on R&R). The real number stays in the flow, invisible, so
+   layout and baseline never move; the rolling copy sits over it (main.js). */
+.rail-num.has-roll{position:relative;color:transparent}
+.rail-num-roll{position:absolute;left:0;right:0;top:-.12em;bottom:-.12em;overflow:hidden;color:var(--acc-ink)}
+.rail-num-track{display:block;padding-top:.12em;transform:translateY(0);transition:transform 1100ms cubic-bezier(.16,1,.3,1) 150ms}
+.rail-num-track > span{display:block;height:.8em;margin-bottom:.3em}
+.rail-num.is-rolled .rail-num-track{transform:translateY(-1.1em)}
+.rail-num.is-reset .rail-num-track{transition:none}
+@media (prefers-reduced-motion:reduce){.rail-num-track{transition:none !important}}
 
 /* ── Micro-animations ─────────────────────────────────────────────────────── */
 /* Scroll progress along the bottom of the header. */
