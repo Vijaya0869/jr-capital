@@ -3,11 +3,11 @@
   full-width body column filled by the caller. `band` switches to the tinted
   full-bleed variant used on alternating sections.
 #}
-{# Chapter number with the gold underline that draws in, then the label. #}
+{# Chapter number, then the label 18px below it — same spacing as R&R's sechead. #}
 {% macro rail(num, label) %}
-      <div data-rail style="align-self:start">
-        <div class="rail-n"><p class="rail-num" style="margin:0;font-family:var(--font-heading);font-weight:600;font-size:clamp(54px,5.4vw,84px);line-height:.8;font-variant-numeric:lining-nums tabular-nums">{{ num }}</p><span class="rail-line" aria-hidden="true"></span></div>
-        <p class="rail-l" style="margin:18px 0 0;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)">{{ label }}</p>
+      <div data-rail>
+        <p class="rail-num" style="margin:0;font-family:var(--font-heading);font-weight:600;font-size:clamp(54px,5.4vw,84px);line-height:.8;font-variant-numeric:lining-nums tabular-nums">{{ num }}</p>
+        <p class="rail-l" style="margin:0;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)">{{ label }}</p>
       </div>
 {%- endmacro %}
 

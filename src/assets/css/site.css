@@ -200,10 +200,10 @@ a:hover{color:var(--gold-deep)}
 .squares li::before{content:"";position:absolute;left:0;top:calc(6px + .75em - 4px);width:8px;height:8px;background:var(--gold-deep);transition:transform .36s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0) * 90ms)}
 .squares [data-criteria-item]:hover{padding-left:30px}
 .squares.is-waiting li::before{transform:scale(0)}
-/* Chapter numbers: short gold line under the number; on narrow screens the label sits beside it. */
-.rail-line{display:block;width:44px;height:2px;margin-top:14px;background:var(--acc-ink);transform-origin:left center;transition:transform .7s cubic-bezier(.22,.61,.36,1) .25s}
-[data-rail].pre .rail-line{transform:scaleX(0)}
-@media (max-width:940px){[data-rail]{display:flex;align-items:center;gap:18px}[data-rail] .rail-l{margin:0 !important}}
+/* Chapter number then label, 18px gap — same spacing as R&R's sechead;
+   on narrow screens the label sits beside the number instead. */
+[data-rail]{display:flex;flex-direction:column;align-items:flex-start;gap:18px;align-self:start}
+@media (max-width:940px){[data-rail]{flex-direction:row;align-items:center}}
 .rail-num{color:var(--acc-ink)}
 .rail-l{font-size:clamp(17px,1.6vw,24px)}
 /* Chapter numbers roll up from the previous number as the section arrives
