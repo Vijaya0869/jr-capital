@@ -204,6 +204,8 @@ a:hover{color:var(--gold-deep)}
 .rail-line{display:block;width:44px;height:2px;margin-top:14px;background:var(--acc-ink);transform-origin:left center;transition:transform .7s cubic-bezier(.22,.61,.36,1) .25s}
 [data-rail].pre .rail-line{transform:scaleX(0)}
 @media (max-width:940px){[data-rail]{display:flex;align-items:center;gap:18px}[data-rail] .rail-l{margin:0 !important}}
+.rail-num{color:var(--acc-ink)}
+.rail-l{font-size:clamp(17px,1.6vw,24px)}
 /* Chapter numbers roll up from the previous number as the section arrives
    (01 → 02, as on R&R). The real number stays in the flow, invisible, so
    layout and baseline never move; the rolling copy sits over it (main.js). */

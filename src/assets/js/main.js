@@ -159,7 +159,16 @@
       if (!d) return;
       held = true; go(active + d); list[active].focus(); e.preventDefault();
     });
-    if (!reduced) setInterval(function () { if (!held) go(active + 1); }, 4000);
+    if (reduced) return;
+    // The auto-advance only starts once a visitor actually scrolls the arms
+    // into view, so whoever arrives always lands on 01 first, not whichever
+    // pane a page-load timer happened to reach by then.
+    var start = function () { setInterval(function () { if (!held) go(active + 1); }, 4000); };
+    if (typeof IntersectionObserver === 'undefined') { start(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(wrap);
   }
 
   /* "How it works" timeline: the gold rail fills as steps scroll past. */
