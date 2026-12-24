@@ -3,7 +3,10 @@
   "heading": "Some of the houses we've rebuilt",
   "lede": "We took these photos ourselves. JR Grand Homes, our construction company, did the work.",
   "pairs": [
-    { "title": "Washington Ave", "room": "Upstairs bedroom", "before": "/assets/uploads/washington-ave-before.jpg", "after": "/assets/uploads/washington-ave-after.jpg" }
+    { "title": "Washington Ave", "room": "Upstairs bedroom", "before": "/assets/uploads/washington-ave-before.jpg", "after": "/assets/uploads/washington-ave-after.jpg" },
+    { "title": "A recent renovation", "room": "Front exterior", "before": "/assets/uploads/renovation-front-before.jpg", "after": "/assets/uploads/renovation-front-after.jpg" },
+    { "title": "A recent renovation", "room": "Kitchen", "before": "/assets/uploads/renovation-kitchen-before.jpg", "after": "/assets/uploads/renovation-kitchen-after.jpg" },
+    { "title": "A recent renovation", "room": "Backyard", "before": "/assets/uploads/renovation-backyard-before.jpg", "after": "/assets/uploads/renovation-backyard-after.jpg" }
   ],
   "projects": [
     { "title": "Dana Ave, Cincinnati", "body": "26 apartments we own today. 90% rented, with the last units being finished.", "photo": "/assets/uploads/dana-ave-cincinnati.jpg" },
