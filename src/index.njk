@@ -199,14 +199,15 @@ permalink: /
   </section>
 
   <section id="questions" data-gutter>
-    <div style="max-width:1560px;margin:0 auto;padding:76px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px">
-      <h2 style="margin:0;max-width:16ch;font-size:clamp(32px,3.6vw,46px);line-height:1.12;letter-spacing:-.01em;color:var(--navy)">{{ fq.heading }}</h2>
-      <div>
+    <div style="max-width:1560px;margin:0 auto;padding:76px 64px">
+      <div style="max-width:880px">
+        <div class="eyebrow"><span></span>{{ fq.label }}</div>
+        <h2 style="margin:0 0 40px;font-size:clamp(32px,3.6vw,46px);line-height:1.12;letter-spacing:-.01em;color:var(--navy)">{{ fq.heading }}</h2>
         {%- for item in fq.items %}
-        <div class="faq-item">
-          <h3 style="color:var(--navy)">{{ item.q }}</h3>
+        <details class="faq-item">
+          <summary>{{ item.q }}<span class="faq-mark" aria-hidden="true"></span></summary>
           <p>{{ item.a }}</p>
-        </div>
+        </details>
         {%- endfor %}
       </div>
     </div>
