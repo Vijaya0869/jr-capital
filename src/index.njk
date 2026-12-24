@@ -17,40 +17,13 @@ permalink: /
 
   <section id="top" class="navy-band" data-gutter>
     <div style="max-width:1560px;margin:0 auto;padding:0 64px">
-      <div class="hero2">
-        <div>
-          <p style="margin:0 0 20px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.85">{{ h.kicker }}</p>
-          <h1 style="margin:0 0 20px;max-width:14ch;font-size:clamp(44px,5.6vw,76px);line-height:1.02;letter-spacing:-.01em">{{ h.headline_before }}{% if h.headline_emphasis %}<em style="font-style:normal;color:var(--gold)">{{ h.headline_emphasis }}</em>{% endif %}{{ h.headline_after }}</h1>
-          <p style="margin:0 0 30px;max-width:40ch;font-size:19px;line-height:1.6;opacity:.92">{{ h.lede }}</p>
-          <a href="{{ h.cta.href }}" class="btn btn-primary">{{ h.cta.label }} <span data-arrow>&rarr;</span></a>
-        </div>
-        <div class="hero-visual">
-          <div class="blueprint" aria-hidden="true">
-            <svg viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-width="1.3">
-              <line x1="92" y1="8" x2="92" y2="96"/>
-              <line x1="92" y1="18" x2="18" y2="18"/>
-              <line x1="92" y1="18" x2="112" y2="28"/>
-              <line x1="92" y1="8" x2="84" y2="18"/>
-              <line x1="92" y1="8" x2="100" y2="18"/>
-              <line x1="36" y1="18" x2="36" y2="50"/>
-              <circle cx="36" cy="53" r="2.2" fill="currentColor" stroke="none"/>
-              <rect x="10" y="62" width="60" height="100"/>
-              <line x1="10" y1="80" x2="70" y2="80"/>
-              <line x1="10" y1="98" x2="70" y2="98"/>
-              <line x1="10" y1="116" x2="70" y2="116"/>
-              <line x1="10" y1="134" x2="70" y2="134"/>
-              <line x1="10" y1="152" x2="70" y2="152"/>
-              <line x1="27" y1="62" x2="27" y2="162"/>
-              <line x1="44" y1="62" x2="44" y2="162"/>
-              <line x1="57" y1="62" x2="57" y2="162"/>
-            </svg>
-            {%- for f in h.formulas %}
-            <p class="formula">{{ f }}</p>
-            {%- endfor %}
-          </div>
-          <div class="hero-photo">{{ photo(h.photo, h.photo_alt, "Photo of a JR Capital project under construction") }}</div>
-        </div>
+      <div style="max-width:720px;padding:64px 0 36px">
+        <p style="margin:0 0 20px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.85">{{ h.kicker }}</p>
+        <h1 style="margin:0 0 20px;max-width:14ch;font-size:clamp(44px,5.6vw,76px);line-height:1.02;letter-spacing:-.01em">{{ h.headline_before }}{% if h.headline_emphasis %}<em style="font-style:normal;color:var(--gold)">{{ h.headline_emphasis }}</em>{% endif %}{{ h.headline_after }}</h1>
+        <p style="margin:0 0 30px;max-width:40ch;font-size:19px;line-height:1.6;opacity:.92">{{ h.lede }}</p>
+        <a href="{{ h.cta.href }}" class="btn btn-primary">{{ h.cta.label }} <span data-arrow>&rarr;</span></a>
       </div>
+      <div class="hero-banner">{{ photo(h.photo, h.photo_alt, "Photo of a JR Capital project under construction") }}</div>
     </div>
   </section>
 
@@ -177,9 +150,13 @@ permalink: /
       <div class="grid3">
         {%- for r in rv.items %}
         <div class="review-card">
+          {%- if r.photo %}
+          <img src="{{ r.photo }}" alt="Google review from {{ r.name }}, {{ r.rating }} stars: “{{ r.body }}”" loading="lazy" style="display:block;width:100%;height:auto;margin:-26px -26px 18px;width:calc(100% + 52px)">
+          {%- else %}
           {{ stars(r.rating) }}
-          <p style="margin:14px 0 16px;font-size:15px;line-height:1.6">{{ r.body }}</p>
+          <p style="margin:14px 0 16px;font-size:15px;line-height:1.6;white-space:pre-line">{{ r.body }}</p>
           <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--acc-ink)">{{ r.name }}</p>
+          {%- endif %}
         </div>
         {%- endfor %}
       </div>

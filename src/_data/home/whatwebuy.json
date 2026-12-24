@@ -2,8 +2,8 @@
   "label": "What we do",
   "heading": "What we buy, renovate and build",
   "cards": [
-    { "title": "Rental homes", "body": "Single-family houses in Central Ohio that we buy, renovate to our own standard and rent out.", "photo": "" },
-    { "title": "Apartment buildings", "body": "Older buildings in Columbus, Dayton and Cincinnati that we renovate unit by unit, fill and manage.", "photo": "" },
-    { "title": "New construction", "body": "Homes and townhomes built new, planned and built by our own construction company.", "photo": "" }
+    { "title": "Rental homes", "body": "Single-family houses in Central Ohio that we buy, renovate to our own standard and rent out.", "photo": "/assets/uploads/rental-home.jpg" },
+    { "title": "Apartment buildings", "body": "Older buildings in Columbus, Dayton and Cincinnati that we renovate unit by unit, fill and manage.", "photo": "/assets/uploads/apartment-building.jpg" },
+    { "title": "New construction", "body": "Homes and townhomes built new, planned and built by our own construction company.", "photo": "/assets/uploads/new-construction.jpg" }
   ]
 }

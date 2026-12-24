@@ -5,7 +5,6 @@
   "headline_after": "",
   "lede": "Private real estate for engineers and tech founders.",
   "cta": { "label": "Invest with us", "href": "#invest" },
-  "formulas": ["M_max = wL²/8", "M = Fy", "σ = My/I"],
-  "photo": "",
-  "photo_alt": "An apartment building under renovation at dusk, with a tower crane overhead"
+  "photo": "/assets/uploads/hero-construction.jpg",
+  "photo_alt": "A structural engineering blueprint fading into a photo of an apartment building under renovation at dusk, with a tower crane overhead"
 }

@@ -3,13 +3,10 @@
   "heading": "Some of the houses we've rebuilt",
   "lede": "We took these photos ourselves. JR Grand Homes, our construction company, did the work.",
   "pairs": [
-    { "title": "Washington Ave", "room": "Upstairs bedroom", "before": "", "after": "" },
-    { "title": "Washington Ave", "room": "Kitchen", "before": "", "after": "" },
-    { "title": "Washington Ave", "room": "Bathroom", "before": "", "after": "" },
-    { "title": "Washington Ave", "room": "Living room", "before": "", "after": "" }
+    { "title": "Washington Ave", "room": "Upstairs bedroom", "before": "/assets/uploads/washington-ave-before.jpg", "after": "/assets/uploads/washington-ave-after.jpg" }
   ],
   "projects": [
-    { "title": "Dana Ave, Cincinnati", "body": "26 apartments we own today. 90% rented, with the last units being finished.", "photo": "" },
+    { "title": "Dana Ave, Cincinnati", "body": "26 apartments we own today. 90% rented, with the last units being finished.", "photo": "/assets/uploads/dana-ave-cincinnati.jpg" },
     { "title": "W Grand Ave, Dayton", "body": "55 apartments in a 1920 building we own today. Every unit is being renovated by our own crew.", "photo": "" }
   ]
 }
