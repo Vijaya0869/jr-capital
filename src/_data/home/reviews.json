@@ -1,0 +1,10 @@
+{
+  "label": "Reviews",
+  "heading": "What people say about us",
+  "lede": "Google reviews of our business, as posted.",
+  "items": [
+    { "name": "Jayson Castellanos", "rating": 5, "body": "It's always a pleasure doing business with Raj and his team. He does what he says he will do, and he operates with the highest ethics and efficiency. Looking forward to doing another deal with you soon! 10/10 would recommend." },
+    { "name": "Kiara Smith", "rating": 5, "body": "Great experience working with Raj and his team. Great communication, and Raj is fair and equitable. He understands the market in this area very well. I highly recommend working with them." },
+    { "name": "Carla Johnson", "rating": 5, "body": "I called the number on the billboard. I spoke with Raj and he was available to meet with me within an hour. I was impressed by how fair and professional he was. He explained everything to me in detail prior to closing. We closed within 3 weeks. I would definitely use this company again." }
+  ]
+}

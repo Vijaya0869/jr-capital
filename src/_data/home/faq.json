@@ -1,0 +1,11 @@
+{
+  "label": "Questions",
+  "heading": "What engineers and founders ask us first",
+  "items": [
+    { "q": "Who actually does the renovation and the management?", "a": "Our companies. JR Grand Homes renovates every unit with its own crew, and JR Elite Rentals leases and manages the buildings." },
+    { "q": "How do you decide what to buy?", "a": "A written price rule. The purchase price has to pencil below what the building is worth fully renovated and full. A building that misses the rule is not bought." },
+    { "q": "Can I see a building before I invest?", "a": "Yes, and we'd rather you did. We will walk you through the buildings we own." },
+    { "q": "What can go wrong?", "a": "A renovation can run over budget, units can take longer to rent, and higher interest rates can reduce what a refinance returns. Each offering's documents lay the risks out in full." },
+    { "q": "What are the terms and the minimum?", "a": "They differ by offering, so we go through them on a call and in the offering documents, not on a public web page." }
+  ]
+}

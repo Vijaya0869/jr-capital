@@ -1,6 +1,6 @@
 # Decap CMS — https://decapcms.org/docs/configuration-options/
 # Editors sign in with GitHub at https://jrcapitalgrp.com/admin/ . Every save is
-# a commit to `main`, and Netlify rebuilds and publishes the site in about a minute.
+# a commit to `main`, and the host rebuilds and publishes the site shortly after.
 
 backend:
   name: github
@@ -37,223 +37,39 @@ collections:
         fields:
           - { label: Kicker (small text above headline), name: kicker, widget: string }
           - { label: Headline — start, name: headline_before, widget: string }
-          - { label: Headline — highlighted word(s), name: headline_emphasis, widget: string, required: false, hint: "Shown in blue." }
+          - { label: Headline — highlighted word(s), name: headline_emphasis, widget: string, required: false, hint: "Shown in gold." }
           - { label: Headline — end, name: headline_after, widget: string, required: false }
-          - { label: Intro paragraph, name: lede, widget: text }
-          - label: Primary button
-            name: primary_cta
+          - { label: Intro line, name: lede, widget: text }
+          - label: Button
+            name: cta
             widget: object
             fields:
               - { label: Label, name: label, widget: string }
               - { label: Link, name: href, widget: string, hint: "e.g. #invest to jump to a section" }
-          - label: Secondary button
-            name: secondary_cta
-            widget: object
-            fields:
-              - { label: Label, name: label, widget: string, required: false }
-              - { label: Link, name: href, widget: string, required: false }
-          - label: Fact rows (right-hand panel)
-            name: facts
+          - label: Blueprint formulas (small gold text in the hero sketch)
+            name: formulas
             widget: list
-            summary: "{{fields.label}} — {{fields.value}}"
-            fields:
-              - { label: Label, name: label, widget: string }
-              - { label: Value, name: value, widget: string }
-
-      - name: offering
-        label: "Operator band (navy)"
-        file: src/_data/home/offering.json
-        fields:
-          - { label: Badge, name: badge, widget: string }
-          - label: Heading lines
-            name: heading_lines
-            widget: list
-            hint: Each item starts on a new line.
-            field: { label: Line, name: line, widget: string }
-          - { label: Paragraph, name: lede, widget: text }
-          - label: Stages
-            name: stages
-            widget: list
-            summary: "{{fields.code}} {{fields.title}}"
-            fields:
-              - { label: Code, name: code, widget: string, hint: "e.g. SR-1" }
-              - { label: Title, name: title, widget: string }
-              - { label: Caption, name: body, widget: string }
-          - label: Pillars
-            name: pillars
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { label: Title (gold), name: title, widget: string }
-              - { label: Caption, name: body, widget: text }
-          - { label: Footnote, name: note, widget: text }
-          - { label: Button label, name: cta_label, widget: string }
+            field: { label: Formula, name: formula, widget: string }
+          - { label: Main photo, name: photo, widget: image, required: false, hint: "A JR Capital project — construction or a finished building. Shown as a placeholder until added." }
+          - { label: Photo description (for screen readers), name: photo_alt, widget: string }
 
       - name: problem
-        label: "01 · Why us"
+        label: "The gap (under the hero)"
         file: src/_data/home/problem.json
         fields:
           - { label: Section label, name: label, widget: string }
           - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Gap / answer rows
-            name: gaps
-            widget: list
-            summary: "{{fields.gap_title}}"
-            fields:
-              - { label: Gap — title, name: gap_title, widget: string }
-              - { label: Gap — text, name: gap_body, widget: text }
-              - { label: Our answer — title, name: answer_title, widget: string }
-              - { label: Our answer — text, name: answer_body, widget: text }
-
-      - name: value
-        label: "02 · Value creation"
-        file: src/_data/home/value.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Steps (numbered automatically)
-            name: steps
-            widget: list
-            summary: "{{fields.kicker}} — {{fields.title}}"
-            fields:
-              - { label: Kicker, name: kicker, widget: string }
-              - { label: Title, name: title, widget: string }
-              - { label: Text, name: body, widget: text }
-          - label: Who benefits
-            name: audiences
-            widget: list
-            summary: "{{fields.label}}"
-            fields:
-              - { label: Label, name: label, widget: string }
-              - { label: Text, name: body, widget: text }
-
-      - name: growth
-        label: "03 · Growth plan"
-        file: src/_data/home/growth.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Goals (numbered automatically)
-            name: goals
-            widget: list
-            summary: "{{fields.word}}"
-            fields:
-              - { label: Word (gold), name: word, widget: string }
-              - { label: Text, name: body, widget: text }
-          - { label: Closing quote, name: quote, widget: text, required: false, hint: "Quotation marks are added automatically." }
-
-      - name: approach
-        label: "04 · Approach"
-        file: src/_data/home/approach.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Rules (numbered automatically)
-            name: rules
+          - label: Cards
+            name: cards
             widget: list
             summary: "{{fields.title}}"
             fields:
               - { label: Title, name: title, widget: string }
               - { label: Text, name: body, widget: text }
-
-      - name: platform
-        label: "05 · Platform"
-        file: src/_data/home/platform.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Panels (with photos)
-            name: arms
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Text, name: body, widget: text }
-              - { label: Photo, name: image, widget: image, hint: "Landscape photo; it is darkened behind the text." }
-              - { label: Photo description (for screen readers), name: alt, widget: string }
-          - { label: Table label, name: table_label, widget: string }
-          - { label: Table — left column heading, name: table_left_heading, widget: string }
-          - { label: Table — right column heading, name: table_right_heading, widget: string }
-          - label: Table rows
-            name: comparison
-            widget: list
-            summary: "{{fields.typical}} → {{fields.ours}}"
-            fields:
-              - { label: Left (typical sponsor), name: typical, widget: string }
-              - { label: Right (JR Capital), name: ours, widget: string }
-          - { label: Fee note — label, name: fees_label, widget: string, required: false }
-          - { label: Fee note — text, name: fees_body, widget: text, required: false }
-
-      - name: strategies
-        label: "06 · Strategies"
-        file: src/_data/home/strategies.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Strategies
-            name: strategies
-            widget: list
-            summary: "{{fields.code}} — {{fields.title}}"
-            fields:
-              - { label: Code (gold), name: code, widget: string, hint: "e.g. MF" }
-              - { label: Kicker, name: kicker, widget: string }
-              - { label: Title, name: title, widget: string }
-              - { label: Text, name: body, widget: text }
-              - label: Bullet points
-                name: bullets
-                widget: list
-                required: false
-                field: { label: Bullet, name: bullet, widget: string }
-          - { label: Investment vehicles — label, name: vehicles_label, widget: string, required: false }
-          - label: Investment vehicles
-            name: vehicles
-            widget: list
-            required: false
-            summary: "{{fields.name}}"
-            fields:
-              - { label: Name, name: name, widget: string }
-              - { label: Tag, name: tag, widget: string }
-              - { label: Text, name: body, widget: text }
-
-      - name: markets
-        label: "07 · Markets"
-        file: src/_data/home/markets.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Cities
-            name: cities
-            widget: list
-            summary: "{{fields.name}}"
-            fields:
-              - { label: City, name: name, widget: string }
-              - { label: Region, name: region, widget: string }
-              - { label: Text, name: body, widget: text }
-
-      - name: standards
-        label: "08 · Standards"
-        file: src/_data/home/standards.json
-        fields:
-          - { label: Section label, name: label, widget: string }
-          - { label: Heading, name: heading, widget: text }
-          - { label: Intro, name: lede, widget: text, required: false }
-          - label: Commitments
-            name: items
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Text, name: body, widget: text }
+          - { label: Closing line, name: closing, widget: text }
 
       - name: process
-        label: "09 · How it works"
+        label: "How it works"
         file: src/_data/home/process.json
         fields:
           - { label: Section label, name: label, widget: string }
@@ -265,34 +81,127 @@ collections:
             fields:
               - { label: Title, name: title, widget: string }
               - { label: Text, name: body, widget: text }
+          - { label: Button label, name: cta_label, widget: string }
+          - { label: Button link, name: cta_href, widget: string, hint: "e.g. mailto:raj.gumma@rrgp.io" }
 
-      - name: team
-        label: "10 · Leadership"
+      - name: story
+        label: "Our story"
         file: src/_data/home/team.json
         fields:
           - { label: Section label, name: label, widget: string }
           - { label: Heading, name: heading, widget: text }
-          - label: People
+          - label: Story paragraphs
+            name: paragraphs
+            widget: list
+            field: { label: Paragraph, name: paragraph, widget: text }
+          - { label: Closing quote, name: signoff_quote, widget: string }
+          - { label: Signed, name: signoff, widget: string }
+          - label: Founders
             name: people
             widget: list
-            summary: "{{fields.name}} — {{fields.role}}"
+            summary: "{{fields.name}}"
             fields:
               - { label: Name, name: name, widget: string }
               - { label: Role, name: role, widget: string }
-              - { label: Photo, name: photo, widget: image, required: false, hint: "Optional square headshot." }
-              - label: Bio paragraphs
-                name: bio
-                widget: list
-                field: { label: Paragraph, name: paragraph, widget: text }
-          - { label: Note below team, name: note, widget: text, required: false }
+              - { label: Credentials, name: credentials, widget: string }
+              - { label: Photo, name: photo, widget: image, required: false, hint: "Square headshot. Shown as a placeholder until added." }
+          - label: Review pull-quote
+            name: quote
+            widget: object
+            required: false
+            fields:
+              - { label: Quote, name: text, widget: text }
+              - { label: Source, name: source, widget: string, hint: "e.g. Jaspreet C., Google review" }
+
+      - name: whatwebuy
+        label: "What we do"
+        file: src/_data/home/whatwebuy.json
+        fields:
+          - { label: Section label, name: label, widget: string }
+          - { label: Heading, name: heading, widget: text }
+          - label: Cards
+            name: cards
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: body, widget: text }
+              - { label: Photo, name: photo, widget: image, required: false }
+
+      - name: work
+        label: "Our work"
+        file: src/_data/home/work.json
+        fields:
+          - { label: Section label, name: label, widget: string }
+          - { label: Heading, name: heading, widget: text }
+          - { label: Intro, name: lede, widget: text }
+          - label: Before / after photo pairs
+            name: pairs
+            widget: list
+            summary: "{{fields.title}} — {{fields.room}}"
+            fields:
+              - { label: Property, name: title, widget: string }
+              - { label: Room / area, name: room, widget: string }
+              - { label: Before photo, name: before, widget: image, required: false }
+              - { label: After photo, name: after, widget: image, required: false }
+          - label: Project cards
+            name: projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: body, widget: text }
+              - { label: Photo, name: photo, widget: image, required: false }
+
+      - name: reviews
+        label: "Reviews"
+        file: src/_data/home/reviews.json
+        fields:
+          - { label: Section label, name: label, widget: string }
+          - { label: Heading, name: heading, widget: text }
+          - { label: Intro, name: lede, widget: string }
+          - label: Reviews
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Rating (1–5), name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { label: Review text, name: body, widget: text }
+
+      - name: checklist
+        label: "Free checklist (lead magnet)"
+        file: src/_data/home/checklist.json
+        fields:
+          - { label: Section label, name: label, widget: string }
+          - { label: Heading, name: heading, widget: text }
+          - { label: Intro, name: lede, widget: text }
+          - { label: Button label, name: button_label, widget: string }
+          - { label: Thank-you message, name: success_message, widget: string }
+
+      - name: faq
+        label: "Questions"
+        file: src/_data/home/faq.json
+        fields:
+          - { label: Section label, name: label, widget: string }
+          - { label: Heading, name: heading, widget: text }
+          - label: Questions
+            name: items
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
 
       - name: invest
-        label: "11 · Invest with us (form)"
+        label: "Invest with us (final call to action)"
         file: src/_data/home/invest.json
         fields:
           - { label: Section label, name: label, widget: string }
           - { label: Heading, name: heading, widget: text }
           - { label: Intro, name: lede, widget: text }
+          - { label: Button label, name: cta_label, widget: string }
+          - { label: Button link, name: cta_href, widget: string, hint: "e.g. mailto:raj.gumma@rrgp.io" }
           - { label: Investor portal link text, name: portal_label, widget: string, hint: "The portal URL is under Site settings." }
           - { label: Form kicker, name: form_kicker, widget: string }
           - { label: Form heading, name: form_heading, widget: string }
@@ -333,7 +242,7 @@ collections:
               - label: Jumps to section
                 name: target
                 widget: select
-                options: [problem, value, growth, approach, platform, strategies, markets, standards, process, team, invest]
+                options: [how-it-works, story, what-we-do, work, reviews, questions, checklist, invest]
           - { label: Our companies heading, name: companies_heading, widget: string, hint: "Shown above the company links in the footer." }
           - label: Our companies (footer links)
             name: companies

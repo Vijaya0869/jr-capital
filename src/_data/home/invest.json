@@ -1,7 +1,9 @@
 {
   "label": "Invest with us",
-  "heading": "Get first access to new offerings.",
-  "lede": "Join our investor list for our quarterly Ohio market letter and early notice when new opportunities open to qualified investors.",
+  "heading": "Invest with us",
+  "lede": "Check our numbers the way you would check your own. Call me first. I won't send a pitch deck unless you ask for one.",
+  "cta_label": "Book a call with Raj",
+  "cta_href": "mailto:raj.gumma@rrgp.io?subject=Call%20with%20Raj",
   "portal_label": "Investor portal",
   "form_kicker": "Investor list",
   "form_heading": "Join the investor list",

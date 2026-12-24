@@ -1,20 +1,20 @@
 {
   "name": "JR Capital",
   "url": "https://jrcapitalgrp.com",
-  "title": "JR Capital | Ohio apartments, engineered from acquisition to exit",
-  "description": "JR Capital is a vertically integrated Ohio multifamily investment firm. We source, renovate, build and manage every asset with our own teams in Columbus, Dayton and Cincinnati.",
+  "title": "JR Capital | Private real estate for engineers and tech founders",
+  "description": "JR Capital buys, renovates and builds rental homes and apartments across Ohio with our own crew. Private real estate for engineers and tech founders who want a share of real buildings, not another ticker.",
   "theme": "light",
   "address": "2945 Donnylane Blvd, Columbus, OH 43235",
   "email": "raj.gumma@rrgp.io",
   "portal_url": "#portal",
   "nav": [
-    { "label": "Why us", "target": "problem" },
-    { "label": "Value creation", "target": "value" },
-    { "label": "Platform", "target": "platform" },
-    { "label": "Strategies", "target": "strategies" },
-    { "label": "Markets", "target": "markets" },
-    { "label": "Team", "target": "team" },
-    { "label": "Invest with us", "target": "invest" }
+    { "label": "How it works", "target": "how-it-works" },
+    { "label": "Our story", "target": "story" },
+    { "label": "What we do", "target": "what-we-do" },
+    { "label": "Our work", "target": "work" },
+    { "label": "Reviews", "target": "reviews" },
+    { "label": "Questions", "target": "questions" },
+    { "label": "Invest", "target": "invest" }
   ],
   "companies_heading": "Our companies",
   "companies": [
