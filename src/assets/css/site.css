@@ -160,6 +160,8 @@ a:hover{color:var(--gold-deep)}
 .ba-knob::after{right:10px;border-left:6px solid var(--navy)}
 .ba-range{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
 .ba-cmp:has(.ba-range:focus-visible) .ba-knob{outline:2px solid var(--gold);outline-offset:3px}
+.ba-cmp::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left center;transform:scaleX(0)}
+[data-ba-auto] .ba-cmp::after{transform:scaleX(var(--ba-t,0))}
 .ba-chip{position:absolute;left:12px;bottom:14px;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,5,15,.6)}
 .ba-chip-after{left:auto;right:12px;color:var(--navy);background:var(--gold)}
 .ba-arrow{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(0,15,39,.55);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s var(--ease),transform .2s var(--ease)}

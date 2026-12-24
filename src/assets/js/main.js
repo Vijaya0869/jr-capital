@@ -113,6 +113,7 @@
         if (j === current) d.setAttribute('aria-current', 'true');
         else d.removeAttribute('aria-current');
       });
+      elapsed = 0; // each example gets a full 5 seconds
     }
 
     if (figs.length > 1) {
@@ -144,6 +145,37 @@
       }
     }
     show(0);
+
+    /* Timer: advances every 5 s on its own clock (not a CSS animation, so
+       "reduce motion" and hover don't stop it). It holds only while a handle
+       is being dragged (then restarts, so there's a full 5 s to look), while
+       a control has keyboard focus, or while the gallery is off-screen or the
+       browser tab is hidden. The gold line under the photo shows the
+       countdown. */
+    if (figs.length > 1) {
+      var canObserve = typeof IntersectionObserver !== 'undefined';
+      var STEP = 5000;
+      var elapsed = 0, last = performance.now(), visible = !canObserve, kbFocus = false;
+      root.setAttribute('data-ba-auto', '');
+      var tick = function (now) {
+        var dt = Math.min(now - last, 250);
+        last = now;
+        var dragging = !!root.querySelector('[data-dragging]');
+        if (dragging) elapsed = 0;
+        else if (visible && !kbFocus && !document.hidden) elapsed += dt;
+        if (elapsed >= STEP) { show(current + 1); elapsed = 0; }
+        root.style.setProperty('--ba-t', String(Math.min(elapsed / STEP, 1)));
+        requestAnimationFrame(tick);
+      };
+      root.addEventListener('focusin', function (e) {
+        kbFocus = e.target.matches(':focus-visible') || e.target.matches('[data-ba-range]');
+      });
+      root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) kbFocus = false; });
+      if (canObserve) {
+        new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
+      }
+      requestAnimationFrame(tick);
+    }
   }
 
   /* Lead forms (investor list, free checklist): post to Netlify Forms
