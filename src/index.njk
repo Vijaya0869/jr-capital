@@ -213,13 +213,13 @@ permalink: /
     </div>
   </section>
 
-  <section id="invest" class="navy-band" data-gutter>
+  <section id="invest" data-gutter style="background:var(--tint)">
     <div style="max-width:1560px;margin:0 auto;padding:76px 64px">
-      <h2 style="margin:0 0 20px;max-width:16ch;font-size:clamp(32px,3.6vw,46px);line-height:1.12;letter-spacing:-.01em">{{ inv.heading }}</h2>
-      <p style="margin:0 0 26px;max-width:44ch;font-size:17.5px;line-height:1.65;opacity:.9">{{ inv.lede }}</p>
+      <h2 style="margin:0 0 20px;max-width:16ch;font-size:clamp(32px,3.6vw,46px);line-height:1.12;letter-spacing:-.01em;color:var(--navy)">{{ inv.heading }}</h2>
+      <p style="margin:0 0 26px;max-width:44ch;font-size:17.5px;line-height:1.65;color:var(--muted)">{{ inv.lede }}</p>
       <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
-        <a href="{{ inv.cta_href }}" class="btn btn-light">{{ inv.cta_label }}</a>
-        <a class="grow-link" href="mailto:{{ site.email }}" style="color:#fff;font-size:15px">or write to {{ site.email }}</a>
+        <a href="{{ inv.cta_href }}" class="btn btn-primary">{{ inv.cta_label }}</a>
+        <a class="grow-link" href="mailto:{{ site.email }}" style="font-size:15px">or write to {{ site.email }}</a>
       </div>
     </div>
   </section>
