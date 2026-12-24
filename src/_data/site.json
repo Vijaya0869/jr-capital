@@ -16,9 +16,21 @@
     { "label": "Questions", "target": "questions" },
     { "label": "Invest", "target": "invest" }
   ],
-  "companies_heading": "Our companies",
-  "companies": [
-    { "name": "R&R Grandeur Properties", "url": "https://rrgp.io" }
+  "footer_explore": [
+    { "label": "How it works", "target": "how-it-works" },
+    { "label": "Our story", "target": "story" },
+    { "label": "What we do", "target": "what-we-do" },
+    { "label": "Our work", "target": "work" }
+  ],
+  "footer_more": [
+    { "label": "Reviews", "target": "reviews" },
+    { "label": "Free checklist", "target": "checklist" },
+    { "label": "Questions", "target": "questions" },
+    { "label": "Invest with us", "target": "invest" }
+  ],
+  "footer_contact_notes": [
+    "Renovations by JR Grand Homes",
+    "Management by JR Elite Rentals"
   ],
   "disclosures": [
     "JR Capital is the investment management affiliate of R&R Grandeur Properties and JR Grand Homes LLC. Property management services are provided by JR Elite Rentals LLC, an affiliate.",

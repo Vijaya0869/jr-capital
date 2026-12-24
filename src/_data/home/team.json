@@ -1,16 +1,16 @@
 {
   "label": "Our story",
-  "heading": "We were engineers on a salary, like you.",
+  "heading": "We were engineers on a salary, like you",
   "paragraphs": [
-    "I spent more than twenty years as a chemical engineer in oil and gas, and in electronics and communication engineering. We earned well, paid a lot of tax, and had most of what we owned riding on one industry.",
-    "So we started buying houses that nobody else wanted. Some had a caved-in basement wall. Some were stripped to the frame. We rebuilt them with our own crew and learned what a renovation really costs, because we were the ones paying for it.",
+    "I spent more than twenty years as a chemical engineer in oil and gas. Jhansi trained in electronics and communication engineering. We earned well, paid a lot of tax, and had most of what we owned riding on one industry.",
+    "So we started buying houses in Columbus that nobody else wanted. Some had a caved-in basement wall. Some were stripped to the frame. We rebuilt them with our own crew and learned what a renovation really costs, because we were the ones paying for it.",
     "Today we do the same across rental homes, apartment buildings and new construction, and we run it the way we wished we could invest as outsiders: rules written down first, a margin of safety in every number, and our own people doing the work."
   ],
   "signoff_quote": "Our word is kept. Your money comes first.",
   "signoff": "Raj and Jhansi Gumma",
   "people": [
-    { "name": "Raj Gumma", "role": "Co-founder · Construction and capital", "credentials": "Chemical engineer · oil and gas background", "photo": "/assets/uploads/raj-gumma.jpg" },
-    { "name": "Jhansi Gumma", "role": "Co-founder · Acquisitions and operations", "credentials": "Electronics and communication engineer", "photo": "/assets/uploads/jhansi-gumma.jpg" }
+    { "name": "Raj Gumma", "lines": ["Co-founder.", "Construction and capital.", "Chemical engineer, IIT graduate."], "photo": "/assets/uploads/raj-gumma.jpg" },
+    { "name": "Jhansi Gumma", "lines": ["Co-founder.", "Acquisitions and operations.", "Electronics and communication engineer."], "photo": "/assets/uploads/jhansi-gumma.jpg" }
   ],
   "quote": { "text": "He does what he says he will do, and he operates with the highest ethics and efficiency.", "source": "Jaspreet C., Google review" }
 }

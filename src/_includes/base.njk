@@ -17,11 +17,10 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{#- Same type as R&R Grandeur Properties. The logo is an image (/assets/logo.png), so it needs no fonts. #}
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{#- The logo is an image (/assets/logo.png), so it needs no fonts. #}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/industry.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/glass.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +33,6 @@
       <a class="navlink" href="/#{{ item.target }}" data-nav="{{ item.target }}">{{ item.label }}</a>
       {%- endfor %}
     </nav>
-    <a class="head-cta" href="/#invest">Contact<span class="hide-s"> us</span></a>
   </div>
   <span class="scroll-progress" data-progress aria-hidden="true"></span>
 </header>
@@ -50,20 +48,18 @@
         <a class="brand" href="/#top" aria-label="{{ site.name }}, home"></a>
         <p class="foot-addr">{{ site.address }}</p>
       </div>
-      {%- if site.companies and site.companies.length %}
-      <nav aria-labelledby="footer-companies">
-        <div class="foot-k" id="footer-companies">{{ site.companies_heading or 'Our companies' }}</div>
-        <ul class="foot-list">
-          {%- for co in site.companies %}
-          <li><a class="foot-link" href="{{ co.url }}" target="_blank" rel="noopener">{{ co.name }}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          {%- endfor %}
-        </ul>
-      </nav>
-      {%- endif %}
       <nav aria-labelledby="footer-explore">
         <div class="foot-k" id="footer-explore">Explore</div>
         <ul class="foot-list">
-          {%- for item in site.nav %}
+          {%- for item in site.footer_explore %}
+          <li><a class="foot-link" href="/#{{ item.target }}">{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-more">
+        <div class="foot-k" id="footer-more">More</div>
+        <ul class="foot-list">
+          {%- for item in site.footer_more %}
           <li><a class="foot-link" href="/#{{ item.target }}">{{ item.label }}</a></li>
           {%- endfor %}
         </ul>
@@ -72,7 +68,9 @@
         <div class="foot-k">Contact</div>
         <ul class="foot-list">
           {%- if site.email %}<li><a class="foot-link" href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
-          <li><a class="foot-link" href="{{ site.portal_url }}">Investor portal</a></li>
+          {%- for note in site.footer_contact_notes %}
+          <li class="foot-note">{{ note }}</li>
+          {%- endfor %}
         </ul>
       </div>
     </div>
@@ -82,7 +80,7 @@
       {%- endfor %}
     </div>
     <div class="foot-base">
-      <span>© {{ year }} {{ site.name }}. All rights reserved.</span>
+      <span>© {{ year }} {{ site.name }}</span>
       <span class="foot-legal">
         <a class="foot-link" href="/legal/privacy.html">Privacy policy</a>
         <a class="foot-link" href="/legal/terms.html">Terms of use</a>

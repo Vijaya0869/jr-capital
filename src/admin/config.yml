@@ -35,7 +35,6 @@ collections:
         label: "Hero (top of page)"
         file: src/_data/home/hero.json
         fields:
-          - { label: Kicker (small text above headline), name: kicker, widget: string }
           - { label: Headline — start, name: headline_before, widget: string }
           - { label: Headline — highlighted word(s), name: headline_emphasis, widget: string, required: false, hint: "Shown in gold." }
           - { label: Headline — end, name: headline_after, widget: string, required: false }
@@ -46,11 +45,7 @@ collections:
             fields:
               - { label: Label, name: label, widget: string }
               - { label: Link, name: href, widget: string, hint: "e.g. #invest to jump to a section" }
-          - label: Blueprint formulas (small gold text in the hero sketch)
-            name: formulas
-            widget: list
-            field: { label: Formula, name: formula, widget: string }
-          - { label: Main photo, name: photo, widget: image, required: false, hint: "A JR Capital project — construction or a finished building. Shown as a placeholder until added." }
+          - { label: Main photo, name: photo, widget: image, required: false, hint: "The blueprint-to-construction banner photo. Shown as a placeholder until added." }
           - { label: Photo description (for screen readers), name: photo_alt, widget: string }
 
       - name: problem
@@ -102,8 +97,10 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Role, name: role, widget: string }
-              - { label: Credentials, name: credentials, widget: string }
+              - label: Lines (role, focus, credentials — one per line)
+                name: lines
+                widget: list
+                field: { label: Line, name: line, widget: string }
               - { label: Photo, name: photo, widget: image, required: false, hint: "Square headshot. Shown as a placeholder until added." }
           - label: Review pull-quote
             name: quote
@@ -168,6 +165,7 @@ collections:
               - { label: Name, name: name, widget: string }
               - { label: Rating (1–5), name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
               - { label: Review text, name: body, widget: text }
+              - { label: Screenshot, name: photo, widget: image, required: false, hint: "A screenshot of the real review. Shown as styled text instead if left blank." }
 
       - name: checklist
         label: "Free checklist (lead magnet)"
@@ -202,20 +200,6 @@ collections:
           - { label: Intro, name: lede, widget: text }
           - { label: Button label, name: cta_label, widget: string }
           - { label: Button link, name: cta_href, widget: string, hint: "e.g. mailto:raj.gumma@rrgp.io" }
-          - { label: Investor portal link text, name: portal_label, widget: string, hint: "The portal URL is under Site settings." }
-          - { label: Form kicker, name: form_kicker, widget: string }
-          - { label: Form heading, name: form_heading, widget: string }
-          - label: Investment range options
-            name: ranges
-            widget: list
-            field: { label: Option, name: option, widget: string }
-          - label: Interest options
-            name: interests
-            widget: list
-            field: { label: Option, name: option, widget: string }
-          - { label: Accreditation checkbox text, name: accreditation_text, widget: text }
-          - { label: Button label, name: button_label, widget: string }
-          - { label: Thank-you message, name: success_message, widget: string }
 
   # ─────────────────────────────── Site settings ──────────────────────────────
   - name: settings
@@ -243,15 +227,25 @@ collections:
                 name: target
                 widget: select
                 options: [how-it-works, story, what-we-do, work, reviews, questions, checklist, invest]
-          - { label: Our companies heading, name: companies_heading, widget: string, hint: "Shown above the company links in the footer." }
-          - label: Our companies (footer links)
-            name: companies
+          - label: Footer — Explore column
+            name: footer_explore
             widget: list
-            summary: "{{fields.name}}"
-            hint: "Sister companies linked in the footer. Links open in a new tab."
+            summary: "{{fields.label}}"
             fields:
-              - { label: Company name, name: name, widget: string }
-              - { label: Website, name: url, widget: string, hint: "Full address, e.g. https://rrgp.io" }
+              - { label: Label, name: label, widget: string }
+              - { label: Jumps to section, name: target, widget: select, options: [how-it-works, story, what-we-do, work, reviews, questions, checklist, invest] }
+          - label: Footer — More column
+            name: footer_more
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Jumps to section, name: target, widget: select, options: [how-it-works, story, what-we-do, work, reviews, questions, checklist, invest] }
+          - label: Footer — Contact column notes
+            name: footer_contact_notes
+            widget: list
+            hint: "Plain lines under the contact email, e.g. the construction and management affiliates."
+            field: { label: Line, name: line, widget: string }
           - label: Footer disclosures
             name: disclosures
             widget: list

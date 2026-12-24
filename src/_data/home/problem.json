@@ -2,9 +2,9 @@
   "label": "The gap",
   "heading": "You built a career in tech. Most of what you own still sits there.",
   "cards": [
-    { "title": "Your income is taxed at the top", "body": "Most of what you earn arrives as salary or stock, taxed at your top rate, with little left over to put to work." },
-    { "title": "Everything rides on one sector", "body": "Your pay, your stock and often your savings depend on the same company, sometimes the same industry." },
-    { "title": "You have no spare hours", "body": "You could own a rental yourself, but finding it, financing it and managing tenants is a second job." }
+    { "title": "Your income is taxed at the top", "body": "Most of what you earn arrives as salary and stock, or sits in the company you founded." },
+    { "title": "Everything rides on one sector", "body": "Your pay, your stock and often your savings depend on the same industry, sometimes the same company." },
+    { "title": "You have no spare hours", "body": "You could buy a rental yourself, but finding it, fixing it and managing tenants is a second job." }
   ],
   "closing": "That second job is our full-time job. You get a share of real buildings and numbers you can check line by line. Every quarter the two of us write to tell you how it's going, good or bad."
 }

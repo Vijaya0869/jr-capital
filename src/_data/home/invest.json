@@ -3,13 +3,5 @@
   "heading": "Invest with us",
   "lede": "Check our numbers the way you would check your own. Call me first. I won't send a pitch deck unless you ask for one.",
   "cta_label": "Book a call with Raj",
-  "cta_href": "mailto:raj.gumma@rrgp.io?subject=Call%20with%20Raj",
-  "portal_label": "Investor portal",
-  "form_kicker": "Investor list",
-  "form_heading": "Join the investor list",
-  "ranges": ["$50,000–$100,000", "$100,000–$250,000", "$250,000–$500,000", "$500,000+"],
-  "interests": ["Single-asset multifamily offerings", "Diversified fund", "Build-to-rent / development", "Not sure yet"],
-  "accreditation_text": "I believe I am an accredited investor as defined by the SEC. Accreditation will be verified before any investment.",
-  "button_label": "Join the investor list",
-  "success_message": "Thank you. You are on the list."
+  "cta_href": "mailto:raj.gumma@rrgp.io?subject=Call%20with%20Raj"
 }
