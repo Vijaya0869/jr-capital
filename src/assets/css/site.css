@@ -40,7 +40,7 @@ a:hover{color:var(--gold-deep)}
 .head-in{max-width:1560px;margin:0 auto;height:var(--head-h);padding:0 64px;display:flex;align-items:center;gap:28px}
 .brand{display:inline-flex;align-items:center;margin-right:auto;text-decoration:none;color:#fff}
 .navlinks{display:flex;align-items:center;gap:30px}
-.navlink{position:relative;font-family:var(--font-heading);font-size:15px;font-weight:500;color:#fff;text-decoration:none;padding:6px 0;white-space:nowrap;transition:color 240ms ease}
+.navlink{position:relative;font-family:var(--font-heading);font-size:15.5px;font-weight:600;color:#fff;text-decoration:none;padding:6px 0;white-space:nowrap;transition:color 240ms ease}
 .navlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease)}
 .navlink:hover,.navlink[aria-current="page"]{color:var(--gold)}
 .navlink:hover::after,.navlink[aria-current="page"]::after{transform:scaleX(1)}

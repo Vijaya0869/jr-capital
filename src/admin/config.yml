@@ -39,12 +39,6 @@ collections:
           - { label: Headline — highlighted word(s), name: headline_emphasis, widget: string, required: false, hint: "Shown in gold." }
           - { label: Headline — end, name: headline_after, widget: string, required: false }
           - { label: Intro line, name: lede, widget: text }
-          - label: Button
-            name: cta
-            widget: object
-            fields:
-              - { label: Label, name: label, widget: string }
-              - { label: Link, name: href, widget: string, hint: "e.g. #invest to jump to a section" }
           - { label: Main photo, name: photo, widget: image, required: false, hint: "The blueprint-to-construction banner photo. Shown as a placeholder until added." }
           - { label: Photo description (for screen readers), name: photo_alt, widget: string }
 
@@ -200,6 +194,19 @@ collections:
           - { label: Intro, name: lede, widget: text }
           - { label: Button label, name: cta_label, widget: string }
           - { label: Button link, name: cta_href, widget: string, hint: "e.g. mailto:raj.gumma@rrgp.io" }
+          - { label: Form kicker, name: form_kicker, widget: string }
+          - { label: Form heading, name: form_heading, widget: string }
+          - label: Investment range options
+            name: ranges
+            widget: list
+            field: { label: Option, name: option, widget: string }
+          - label: Interest options
+            name: interests
+            widget: list
+            field: { label: Option, name: option, widget: string }
+          - { label: Accreditation checkbox text, name: accreditation_text, widget: text }
+          - { label: Form button label, name: button_label, widget: string }
+          - { label: Thank-you message, name: success_message, widget: string }
 
   # ─────────────────────────────── Site settings ──────────────────────────────
   - name: settings
